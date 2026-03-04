@@ -1,0 +1,307 @@
+:root {
+  --background: #050510;
+  --cyan: #00f3ff;
+  --neon-blue: #0066ff;
+  --emerald: #00ff9d;
+  --glass-bg: rgba(5, 5, 16, 0.4);
+  --glass-border: rgba(0, 243, 255, 0.2);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--background);
+  color: var(--text-primary);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
+/* Glass UI Utility Classes */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Neon Glow Effects */
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  opacity: 0.5;
+}
+
+.text-gradient {
+  background: linear-gradient(to right, var(--cyan), var(--emerald));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.neon-text {
+  color: var(--cyan);
+  text-shadow: 0 0 5px rgba(0, 243, 255, 0.5), 0 0 10px rgba(0, 243, 255, 0.3);
+}
+
+.neon-border {
+  border: 1px solid rgba(0, 243, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.2), inset 0 0 10px rgba(0, 243, 255, 0.1);
+}
+
+/* Smooth Hover Transitions */
+.hover-glow {
+  transition: all 0.3s ease-in-out;
+}
+
+.hover-glow:hover {
+  text-shadow: 0 0 8px var(--cyan), 0 0 16px var(--cyan);
+  transform: translateY(-1px);
+}
+
+.button-holographic {
+  background: rgba(0, 102, 255, 0.1);
+  border: 1px solid var(--neon-blue);
+  color: var(--cyan);
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.button-holographic:hover {
+  background: rgba(0, 102, 255, 0.2);
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.3), inset 0 0 10px rgba(0, 243, 255, 0.2);
+  border-color: var(--cyan);
+}
+
+.button-holographic::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(to right, transparent, rgba(0, 243, 255, 0.1), transparent);
+  transform: rotate(45deg) translate(-100%, -100%);
+  transition: all 0.5s ease;
+}
+
+.button-holographic:hover::after {
+  transform: rotate(45deg) translate(100%, 100%);
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 243, 255, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 243, 255, 0.6);
+}
+
+/* Spin animation for scan */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ─── Control Overlay Layout ─── */
+
+.control-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 10;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.control-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.control-header {
+  pointer-events: auto;
+  padding: 1rem 1.5rem !important;
+  display: flex !important;
+  align-items: center;
+  gap: 1rem;
+}
+
+.control-status {
+  pointer-events: auto;
+  padding: 1rem 1.5rem !important;
+  display: flex !important;
+  gap: 1.5rem;
+}
+
+.control-bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.control-left-panel {
+  pointer-events: auto;
+  width: 300px;
+  max-width: 100%;
+}
+
+.control-right-panel {
+  pointer-events: auto;
+  width: 280px;
+  max-width: 100%;
+}
+
+/* ─── Responsive: Tablet (≤ 1024px) ─── */
+
+@media (max-width: 1024px) {
+  .control-overlay {
+    padding: 1rem;
+  }
+
+  .control-left-panel {
+    width: 260px;
+  }
+
+  .control-right-panel {
+    width: 240px;
+  }
+}
+
+/* ─── Responsive: Small Tablet / Large Phone (≤ 768px) ─── */
+
+@media (max-width: 768px) {
+  .control-overlay {
+    padding: 0.75rem;
+  }
+
+  .control-top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .control-header {
+    padding: 0.75rem 1rem !important;
+  }
+
+  .control-status {
+    padding: 0.75rem 1rem !important;
+    justify-content: center;
+  }
+
+  .control-bottom-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .control-left-panel,
+  .control-right-panel {
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+
+  .glass-panel {
+    border-radius: 12px;
+    padding: 1rem;
+  }
+}
+
+/* ─── Responsive: Phone (≤ 480px) ─── */
+
+@media (max-width: 480px) {
+  .control-overlay {
+    padding: 0.5rem;
+  }
+
+  .control-header {
+    padding: 0.5rem 0.75rem !important;
+  }
+
+  .control-header .text-gradient {
+    font-size: 0.9rem;
+  }
+
+  .control-status {
+    padding: 0.5rem 0.75rem !important;
+    gap: 0.75rem;
+  }
+
+  .control-left-panel,
+  .control-right-panel {
+    max-height: 160px;
+  }
+
+  .glass-panel {
+    border-radius: 10px;
+    padding: 0.75rem;
+  }
+
+  .button-holographic {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+  }
+}
