@@ -365,7 +365,7 @@ export function ControlInterface() {
                                 />
                                 <RealTimeMetric
                                     label="Particles"
-                                    value={Math.floor(2048 * (particleDensity / 100))} // Actual rendered amount
+                                    value={Math.floor(10000 * (particleDensity / 100))} // Actual rendered amount
                                     unit="pts"
                                     icon={BarChart3}
                                     color="var(--neon-blue)"
