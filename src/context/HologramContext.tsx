@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 export interface RealMetrics {
     fps: number;
     frameTimeMs: number;
-    gpuPercent: number;
+    cpuLoad: number;
     drawCalls: number;
     triangles: number;
     health: number;
@@ -33,7 +33,7 @@ export function HologramProvider({ children }: { children: ReactNode }) {
     const [realMetrics, setRealMetricsState] = useState<RealMetrics>({
         fps: 0,
         frameTimeMs: 0,
-        gpuPercent: 0,
+        cpuLoad: 0,
         drawCalls: 0,
         triangles: 0,
         health: 100,

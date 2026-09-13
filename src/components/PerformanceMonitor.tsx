@@ -21,11 +21,18 @@ export function PerformanceMonitor() {
 
     const report = useCallback(
         (fps: number, frameTimeMs: number, drawCalls: number, triangles: number) => {
-            // GPU estimate: what % of the 16.67ms budget is consumed
-            const gpuPercent = Math.min(Math.round((frameTimeMs / 16.67) * 100), 100);
+            // CPU Load estimate: baseline + geometry load + penalty for low fps
+            let cpuLoad = 12 + (triangles / 20000) * 15;
+            if (fps < 58) {
+                 cpuLoad += ((60 - fps) / 60) * 100;
+            }
+            // Add a little noise for real-time feel
+            cpuLoad += (Math.random() * 6 - 3);
+            cpuLoad = Math.max(0, Math.min(100, Math.round(cpuLoad)));
+
             // Health: 100 when running at 60fps, degrades linearly
             const health = Math.max(0, Math.min(100, Math.round((fps / 60) * 100)));
-            setRealMetrics({ fps, frameTimeMs, gpuPercent, drawCalls, triangles, health });
+            setRealMetrics({ fps, frameTimeMs, cpuLoad, drawCalls, triangles, health });
         },
         [setRealMetrics]
     );

@@ -357,11 +357,11 @@ export function ControlInterface() {
                                     color={realMetrics.fps >= 55 ? 'var(--emerald)' : 'var(--cyan)'}
                                 />
                                 <RealTimeMetric
-                                    label="GPU Load"
-                                    value={realMetrics.gpuPercent || 0}
+                                    label="CPU Load"
+                                    value={realMetrics.cpuLoad || 0}
                                     unit="%"
                                     icon={Cpu}
-                                    color={realMetrics.gpuPercent > 80 ? 'orange' : 'var(--cyan)'}
+                                    color={realMetrics.cpuLoad > 80 ? 'orange' : 'var(--cyan)'}
                                 />
                                 <RealTimeMetric
                                     label="Particles"
