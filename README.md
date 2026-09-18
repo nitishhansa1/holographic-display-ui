@@ -1,10 +1,10 @@
 <div align="center">
 
-# 🔮 Holographic Display UI
+# 🔮 SPATIAL HUD
 
-**A futuristic holographic control interface built with React, Three.js, and WebGL shaders.**
+**A futuristic 3D spatial interface & holographic control center built with React 19, Three.js, and custom WebGL GLSL shaders.**
 
-Real-time 3D particle visualizations · GPU-accelerated physics · Glassmorphism UI · Live performance metrics
+Real-time 3D particle visualizations · GPU-accelerated physics · Glassmorphism HUD · Live hardware telemetry
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
@@ -12,7 +12,7 @@ Real-time 3D particle visualizations · GPU-accelerated physics · Glassmorphism
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite)](https://vite.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
-[Live Demo](#-live-demo) · [Features](#-features) · [Quick Start](#-quick-start) · [Architecture](#-architecture) · [Contributing](#-contributing)
+[⚡ **Live Demo**](https://spatial-os.vercel.app) · [✨ Features](#-features) · [🛠 Tech Stack](#-tech-stack) · [🚀 Quick Start](#-quick-start) · [🏗 Architecture](#-architecture) · [🤝 Contributing](#-contributing)
 
 </div>
 
@@ -76,8 +76,8 @@ Real-time 3D particle visualizations · GPU-accelerated physics · Glassmorphism
 
 ```bash
 # Clone the repository
-git clone https://github.com/nitishhansa1/holographic-display-ui.git
-cd holographic-display-ui
+git clone https://github.com/nitishhansa1/spatial-hud.git
+cd spatial-hud
 
 # Install dependencies
 npm install
