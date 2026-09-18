@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import type { ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 
-const MAX_PARTICLES = 10000;
+const MAX_PARTICLES = 4000;
 const SPHERE_RADIUS = 3.0;
 
 interface VolumetricDataProps {
@@ -39,42 +39,49 @@ export function VolumetricData({ density, scanning }: VolumetricDataProps) {
     }, [scanning, uniforms]);
 
     // Pre-compute instance data
-    const { offsets, indices } = useMemo(() => {
-        const dummy = new THREE.Object3D();
+    const { offsets, indices, basePositions } = useMemo(() => {
         const offsets = new Float32Array(MAX_PARTICLES);
         const indices = new Float32Array(MAX_PARTICLES);
+        const basePositions = new Float32Array(MAX_PARTICLES * 3);
 
         for (let i = 0; i < MAX_PARTICLES; i++) {
             const phi = Math.acos(1 - (2 * (i + 0.5)) / MAX_PARTICLES);
             const theta = Math.PI * (1 + Math.sqrt(5)) * i;
             const r = SPHERE_RADIUS * (0.4 + 0.6 * Math.random());
 
-            dummy.position.set(
-                r * Math.sin(phi) * Math.cos(theta),
-                r * Math.sin(phi) * Math.sin(theta),
-                r * Math.cos(phi)
-            );
-            // Default scale
-            dummy.scale.setScalar(0.03);
-            dummy.updateMatrix();
-
-            if (meshRef.current) {
-                meshRef.current.setMatrixAt(i, dummy.matrix);
-            }
+            basePositions[i * 3]     = r * Math.sin(phi) * Math.cos(theta);
+            basePositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+            basePositions[i * 3 + 2] = r * Math.cos(phi);
 
             offsets[i] = Math.random() * Math.PI * 2;
             indices[i] = i;
         }
 
-        if (meshRef.current) {
-            meshRef.current.instanceMatrix.needsUpdate = true;
-        }
-
-        return { offsets, indices };
+        return { offsets, indices, basePositions };
     }, []);
+
+    // Initialize instance matrices once the mesh is mounted
+    const initialized = useRef(false);
 
     useFrame(({ clock }) => {
         const t = clock.getElapsedTime();
+
+        // One-time init: set instance matrices from basePositions
+        if (!initialized.current && meshRef.current) {
+            const dummy = new THREE.Object3D();
+            for (let i = 0; i < MAX_PARTICLES; i++) {
+                dummy.position.set(
+                    basePositions[i * 3],
+                    basePositions[i * 3 + 1],
+                    basePositions[i * 3 + 2]
+                );
+                dummy.scale.setScalar(0.03);
+                dummy.updateMatrix();
+                meshRef.current.setMatrixAt(i, dummy.matrix);
+            }
+            meshRef.current.instanceMatrix.needsUpdate = true;
+            initialized.current = true;
+        }
         
         if (groupRef.current) {
             groupRef.current.rotation.y = t * 0.15;
